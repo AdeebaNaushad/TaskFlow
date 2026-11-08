@@ -12,17 +12,25 @@
   --text-primary: #1E293B;
   --text-secondary: #64748B;
 
-  /* Status */
-  --status-done: #16A34A;
+/* Status: progress (grey -> blue -> green) */
+  --status-todo: #475569;
+  --status-todo-bg: #F1F5F9;
+  --status-doing: #1D4ED8;
+  --status-doing-bg: #DBEAFE;
+  --status-done: #15803D;
   --status-done-bg: #DCFCE7;
 
-  /* Priority */
-  --priority-high: #DC2626;
+  /* Priority: urgency (grey -> amber -> red) */
+  --priority-low: #64748B;
+  --priority-low-bg: #F1F5F9;
+  --priority-medium: #B45309;
+  --priority-medium-bg: #FEF3C7;
+  --priority-high: #B91C1C;
   --priority-high-bg: #FEE2E2;
 
   /* Tags */
-  --tag-bg: #DBEAFE;
-  --tag-text: #1D4ED8;
+  --tag-bg: #efe5ff;
+  --tag-text: #704eb3;
 
   /* Borders */
   --border-color: #E2E8F0;
@@ -31,7 +39,9 @@
 body{
   background:var(--bg-dashboard);
   font-family: var( --font-primary);
-  height: 100vh;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
 }
 #root{
   height: 100%;
@@ -39,6 +49,7 @@ body{
 .flex {
   display: flex;
 }
+.flex-wrap { flex-wrap: wrap; } 
 .center{
   justify-content: center;
 }
@@ -54,6 +65,7 @@ body{
   align-items: center;
   gap: 20px;
   flex-wrap: wrap;
+  padding: 24px;
 }
 .card{
   background-color: var(--bg-card);
@@ -64,7 +76,7 @@ body{
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   transition: all 0.2s ease;
 }
-.task-card:hover {
+.card:hover {
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
   transform: translateY(-2px);
 }
@@ -79,33 +91,47 @@ body{
   font-size: 13px;
   color: var(--text-secondary);
 }
-.badge{
-  padding: 1px 4px;
+.badge,.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
   border-radius: 18px;
   font-size: 12px;
   font-weight: 500;
+}
+/* Status badges */
+.status-todo  { color: var(--status-todo);  background: var(--status-todo-bg); }
+.status-doing { color: var(--status-doing); background: var(--status-doing-bg); }
+.status-done  { color: var(--status-done);  background: var(--status-done-bg); }
 
+/* Priority badges: add a dot so they look different from status */
+.priority::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
-.status-badge{
-  color: var(--status-done);
-  background-color: var(--status-done-bg);
-}
-.priority-badge{
-  color: var(--priority-high);
-  background-color: var(--priority-high-bg);
-}
-.tags{
+.priority-low    { color: var(--priority-low);    background: var(--priority-low-bg); }
+.priority-medium { color: var(--priority-medium); background: var(--priority-medium-bg); }
+.priority-high   { color: var(--priority-high);   background: var(--priority-high-bg); }
+.tags-container{
   font-size: 11px;
   font-weight: 500;
-   /* backg--tag-bg: #DBEAFE; */
-  /* --tag-text */
-
+  gap: 4px;
+}
+.tag{
+  background: var(--tag-bg);
+  color:var(--tag-text);
 }
 .assignee-name{
   font-size: 12px;
   font-weight: 500;
+  color: var(--text-primary)
 }
 .due-date{
   font-size: 12px;
   font-weight: 400;
+  color: var(--text-secondary);
 }
