@@ -1,6 +1,6 @@
 const STATUS_LABEL = {todo: "To Do", doing:"In Progress", done:"Done"}
 
-const TaskCard = ({title,description, status,priority,assignee,tags,dueDate}) => {
+const TaskCard = ({id,title,description, status,priority,assignee,tags,dueDate,onDelete,onStatusChange}) => {
   const Formatted_date = new Date(dueDate).toLocaleDateString('en-IN', {day:"numeric", month:"short", year: "numeric"})
   return (
 
@@ -16,8 +16,14 @@ const TaskCard = ({title,description, status,priority,assignee,tags,dueDate}) =>
           <span className="assignee-name">{assignee?.name ?? "Unassigned"}</span>
           <span className="due-date">{Formatted_date}</span>
           </div>
-        
-        
+        <button onClick={()=> onDelete(id)}>Delete</button>
+        <select  value={status} onChange={(e)=> onStatusChange(id,e.target.value)}>
+          {Object.entries(STATUS_LABEL).map(([value,label])=>
+          <option key={value} value={value}>{label}</option>
+          )}
+        </select>
+    
+      
 
     </div>
   )
