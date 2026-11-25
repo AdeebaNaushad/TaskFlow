@@ -1,45 +1,69 @@
 import { useState } from "react";
 
-const Priority_Tag = {high: "High", low: "Low", medium: "Medium"}
-const AddTask = ({addTask}) =>{
-const [formData,setFormData] = useState({title:"",description:"", priority:"medium"})
-return(
-<div className="flex flex-column  justify-center card">
-    <h4>Add Task</h4>
-<form action="Submit">
-        <div>
-        <label htmlFor="priority">Priority:</label>
-        {/* <select name="" value={priority} id="priority" onchange={(e)=> e.target.value}>
-       {Object.entries(Priority_Tag).map(([value,label])=> 
-       <option key={value} value={value}>{label}</option>
-       
-    )}
-        </select> */}
-    </div>
-    
-    <div>
-        <label htmlFor="title">Title:</label>
-        <input 
-        type="text"        
-        id="title" 
-        value={formData.title} 
-        className="title" 
-        onChange={(e) =>
-           setFormData({
-            ...formData,
-            title:e.target.value
-           })
-         }
-       />
-    </div>
-    <div>
-        <label htmlFor="description">Description:</label>
-        <textarea type="text" className="description" />
 
+const AddTask = ({onAdd}) =>{
+    const [form,setForm] = useState({
+        title: "",
+        priority: "medium",
+        dueDate:"",
+    });
+
+    const [error,setError] = useState("");
+
+    const handleChange = (e) =>{
+        const {name,value} = e.target;
+        setForm((prev) => ({...prev,[name]:value}))
+    }
+
+    const handleSubmit = (e) =>{
+        e.preventDefault();
+        if (!form.title.trim()) {
+            setError("title is required")
+            return;
+        };
+        if(form.title.trim().length<3){
+            setError("title must be at least 3 chanracters ")
+            return;
+        }
+        setError("")
+        onAdd({...form, title:form.title.trim()});
+        setForm({
+        title: "",
+        priority: "medium",
+        dueDate:"",})
+
+
+    }
+
+return (
+  <form className="add-task-form" onSubmit={handleSubmit}>
+    <div className="form-row">
+      <input
+        type="text"
+        name="title"
+        placeholder="What needs to be done?"
+        value={form.title}
+        onChange={handleChange}
+      />
+
+      <select name="priority" value={form.priority} onChange={handleChange}>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+
+      <input
+        type="date"
+        name="dueDate"
+        value={form.dueDate}
+        onChange={handleChange}
+      />
+
+      <button type="submit">Add task</button>
     </div>
-    <button onClick={addTask}>+ Add Task</button>
-</form>
-</div>
-)
+
+    {error && <p className="form-error">{error}</p>}
+  </form>
+);
 }
 export default AddTask;

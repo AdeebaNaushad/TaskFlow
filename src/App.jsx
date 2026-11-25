@@ -21,14 +21,27 @@ const statusChange = (id,newStatus) =>{
   )
   )
 }
-const addTask = (newTask) =>{
-  setTasks((prev)=>[...prev,newTask])
+const addTask = (formData) =>{
+  const newTask = {
+    id: Date.now(),
+    title: formData.title,
+    description: "",
+    status: "todo",
+    priority: "medium",
+    assignee: null,
+    tags: [],
+    ...formData,
+    dueDate: formData.dueDate || new Date().toISOString().slice(0,10),
+   
+      };
+    setTasks((prev)=>[newTask,...prev])  
+  
 }
 
   return (
     <>
     <Header/>
-    <AddTask addTask={addTask}/>
+    <AddTask onAdd={addTask}/>
     <div className="card-container">
        {tasks.map((task)=>(
       <TaskCard key={task.id} {...task} onDelete = {deleteTask} onStatusChange={statusChange}  />
