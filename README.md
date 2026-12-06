@@ -135,7 +135,7 @@ This project is my hands-on path through modern React: components and props, sta
  
 ## Author
  
-**YOUR NAME**
+**Adeeba Naushad**
 [GitHub](https://github.com/AdeebaNaushad) · [LinkedIn](https://www.linkedin.com/in/adeeba-naushad) · [Portfolio](https://adeebanaushad.github.io/Portfolio/)
  
 ---
