@@ -98,7 +98,7 @@ src/
  
 ```bash
 # clone the repository
-git clone https://github.com/YOUR-USERNAME/taskflow.git
+git clone https://github.com/AdeebaNaushad/taskflow.git
 cd taskflow
  
 # install dependencies
@@ -136,7 +136,7 @@ This project is my hands-on path through modern React: components and props, sta
 ## Author
  
 **YOUR NAME**
-[GitHub](https://github.com/adeeba-naushad) · [LinkedIn](https://www.linkedin.com/in/adeeba-naushad) · [Portfolio](https://adeebanaushad.github.io/Portfolio/)
+[GitHub](https://github.com/AdeebaNaushad) · [LinkedIn](https://www.linkedin.com/in/adeeba-naushad) · [Portfolio](https://adeebanaushad.github.io/Portfolio/)
  
 ---
  
