@@ -1,57 +1,34 @@
-import {useState }from 'react';
-import TaskCard from './Components/TaskCard/TaskCard';
-import { tasks as initialTasks } from './data/tasks';
-import Header from './Components/Header/Header';
-import './App.css'
-import AddTask from './Components/AddTask/AddTask';
+import { Routes, Route, Link } from "react-router-dom";
+import Layout from "./Components/Layout/Layout";
+import Home from "./pages/Home";
+import Features from "./pages/Features";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Auth from "./pages/Auth";
+import Dashboard from "./pages/Dashboard";
 
-const App = () => {
+const NotFound = () => (
+  <section className="wrap center-page">
+    <h1>404</h1>
+    <p className="muted">This page doesn't exist.</p>
+    <Link to="/" className="btn btn-primary">Back to home</Link>
+  </section>
+);
 
-const [tasks,setTasks] = useState(initialTasks);
+const App = () => (
+  <Routes>
+    <Route element={<Layout />}>
+      <Route index element={<Home />} />
+      <Route path="features" element={<Features />} />
+      <Route path="about" element={<About />} />
+      <Route path="contact" element={<Contact />} />
+      <Route path="login" element={<Auth mode="login" />} />
+      <Route path="signup" element={<Auth mode="signup" />} />
+      <Route path="*" element={<NotFound />} />
+    </Route>
 
-const deleteTask = (id) =>{
-  setTasks((prev)=>  prev.filter((task)=> task.id !== id))
-}
-const statusChange = (id,newStatus) =>{
-  setTasks((prev) =>
-  prev.map((task)=>
-  task.id === id 
-  ? {...task,status : newStatus}
-  : task
-  )
-  )
-}
-const addTask = (formData) =>{
-  const newTask = {
-    id: Date.now(),
-    title: formData.title,
-    description: "",
-    status: "todo",
-    priority: "medium",
-    assignee: null,
-    tags: [],
-    ...formData,
-    dueDate: formData.dueDate || new Date().toISOString().slice(0,10),
-   
-      };
-    setTasks((prev)=>[newTask,...prev])  
-  
-}
+    <Route path="app" element={<Dashboard />} />
+  </Routes>
+);
 
-  return (
-    <>
-    <Header/>
-    <AddTask onAdd={addTask}/>
-    <div className="card-container">
-       {tasks.map((task)=>(
-      <TaskCard key={task.id} {...task} onDelete = {deleteTask} onStatusChange={statusChange}  />
-     ))}
-    </div>
-    
-    
-    </>
-   
-  )
-}
-
-export default App
+export default App;
