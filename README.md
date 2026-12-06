@@ -131,12 +131,12 @@ npm run preview   # preview the production build locally
 - [ ] TypeScript migration
 ## What I am learning
  
-This project is my hands-on path through modern React: components and props, state and immutable updates, controlled forms, routing, and soon data fetching, performance, testing and TypeScript. Decisions and lessons are tracked in [DECISIONS.md](./DECISIONS.md).
+This project is my hands-on path through modern React: components and props, state and immutable updates, controlled forms, routing, and soon data fetching, performance, testing and TypeScript. 
  
 ## Author
  
 **YOUR NAME**
-[GitHub](https://github.com/YOUR-USERNAME) · [LinkedIn](https://www.linkedin.com/in/YOUR-PROFILE) · [Portfolio](https://YOUR-SITE.com)
+[GitHub](https://github.com/adeeba-naushad) · [LinkedIn](https://www.linkedin.com/in/adeeba-naushad) · [Portfolio](https://adeebanaushad.github.io/Portfolio/)
  
 ---
  
