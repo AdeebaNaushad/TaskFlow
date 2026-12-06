@@ -4,7 +4,7 @@
 **Plan, track and finish your work.**
 A Kanban-style project manager built with React, growing from a front-end foundation into a full-stack app.
  
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-4F46E5?style=for-the-badge)](https://YOUR-LIVE-LINK.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-4F46E5?style=for-the-badge)](https://task-flow-n95t.vercel.app/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
 [![React Router](https://img.shields.io/badge/React_Router-6-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)](https://reactrouter.com)
@@ -20,7 +20,7 @@ TaskFlow is a project I am building in public to learn React the way teams actua
  
 It starts with a polished marketing site and a working task board, and is growing into a full product with authentication, a dashboard and a real backend.
  
-**Live demo:** [YOUR-LIVE-LINK.vercel.app](https://YOUR-LIVE-LINK.vercel.app)
+**Live demo:** [https://task-flow-n95t.vercel.app/](https://task-flow-n95t.vercel.app/)
  
 ## Screenshots
  
