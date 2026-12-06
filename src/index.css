@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ===== Design tokens (single source of truth) ===== */
+:root {
+  --font-primary: "Inter", system-ui, sans-serif;
+
+  /* Surfaces and text */
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+  --color-border: #E2E8F0;
+
+  /* Brand */
+  --color-brand: #4F46E5;
+  --color-brand-hover: #4338CA;
+  --color-brand-soft: #EEF2FF;
+
+  /* Semantic colours */
+  --color-success: #15803D;  --color-success-bg: #DCFCE7;
+  --color-info: #1D4ED8;     --color-info-bg: #DBEAFE;
+  --color-warning: #B45309;  --color-warning-bg: #FEF3C7;
+  --color-danger: #B91C1C;   --color-danger-bg: #FEE2E2;
+  --color-neutral: #475569;  --color-neutral-bg: #F1F5F9;
+
+  /* Accent lines */
+  --color-amber: #F59E0B;
+  --color-slate: #94A3B8;
+
+  /* Shape and depth */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.10);
+}
+
+/* ===== Reset and base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-primary);
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { margin: 0 0 0.6rem; line-height: 1.2; letter-spacing: -0.02em; }
+p { margin: 0 0 1rem; }
+a { color: var(--color-brand); text-decoration: none; }
+
+/* ===== Form fields (shared look) ===== */
+input, select, textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+}
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.btn-lg { padding: 13px 26px; font-size: 1rem; }
+.btn-primary { background: var(--color-brand); color: #fff; }
+.btn-primary:hover { background: var(--color-brand-hover); transform: translateY(-1px); }
+.btn-ghost { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
+.btn-ghost:hover { background: var(--color-bg); }
+
+/* ===== Tag (used on cards and the About page) ===== */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-soft);
+  color: var(--color-brand-hover);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ===== Utilities ===== */
+.flex { display: flex; }
+.flex-column { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.center { justify-content: center; }
+.space-between { justify-content: space-between; }
+.align-center { align-items: center; }
+.muted { color: var(--color-muted); }
