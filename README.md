@@ -84,7 +84,7 @@ src/
 │  ├─ Contact.jsx
 │  ├─ Auth.jsx         # login and sign-up
 │  └─ Dashboard.jsx    # task board
-├─ styles/
+├─ Styles/
 │  ├─ marketing.css    # marketing pages only
 │  └─ dashboard.css    # task board only
 ├─ App.jsx             # routes

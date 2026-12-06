@@ -3,7 +3,7 @@ import TaskCard from "../Components/TaskCard/TaskCard";
 import Header from "../Components/Header/Header";
 import AddTask from "../Components/AddTask/AddTask";
 import { tasks as initialTasks } from "../data/tasks";
-import "../styles/dashboard.css";
+import "../Styles/dashboard.css";
 
 const Dashboard = () => {
   const [tasks, setTasks] = useState(initialTasks);
